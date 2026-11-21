@@ -44,16 +44,11 @@ permissions:
 jobs:
 
   test:
-    # Forked repos already have actions disabled by default...
-    # However, just to be nice with forks that are made solely for a PR, BUT STILL might require
-    # some custom workflow for intermediate debugging/testing - let's run THIS workflow only if:
-    # - it's an original repo and NOT a fork
-    # - or it was triggered manually
-    # - or called (reused) from another workflow
-    if: |
-      github.repository_owner == 'Lex-DRL' ||
-      github.event_name == 'workflow_dispatch' ||
-      github.event_name == 'workflow_call'
+    # Run unconditionally - deliberately allow on forks:
+    # if: |
+    #   github.repository_owner == 'Lex-DRL' ||
+    #   github.event_name == 'workflow_dispatch' ||
+    #   github.event_name == 'workflow_call'
 
     # runs-on: ${{ matrix.os }}  # when multi-OS-testing specified below
     runs-on: ubuntu-latest
