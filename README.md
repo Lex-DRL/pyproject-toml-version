@@ -13,6 +13,9 @@
 *Get version from `pyproject.toml` - static or dynamic, regardless of backend.*
 </div>
 
+> [!TIP]
+> Also available as ready-to-use [GitHub action](https://github.com/Lex-DRL/pyproject-toml-version-action).
+
 ## Usage
 The whole point of this package - in one example:
 ```python
